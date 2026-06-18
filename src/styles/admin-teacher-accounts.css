@@ -1,0 +1,363 @@
+.teacher-admin-page {
+  display: grid;
+  gap: 16px;
+}
+
+.teacher-admin-layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.85fr) minmax(520px, 1.15fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.teacher-admin-full {
+  display: grid;
+  gap: 16px;
+}
+
+.teacher-admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.teacher-admin-toolbar .el-button {
+  margin-left: 0 !important;
+}
+
+.teacher-admin-panel {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid rgba(31, 41, 55, 0.1);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.teacher-admin-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.teacher-admin-panel-head h3,
+.teacher-account-card h3 {
+  margin: 0;
+  color: #111827;
+}
+
+.teacher-admin-panel-head p,
+.teacher-account-card p {
+  margin: 5px 0 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.teacher-admin-form {
+  position: sticky;
+  top: 16px;
+}
+
+.el-dialog .teacher-admin-form {
+  position: static;
+}
+
+.teacher-admin-form,
+.teacher-admin-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.teacher-admin-form label {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.teacher-admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.teacher-admin-form input,
+.teacher-admin-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d6dde8;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #111827;
+  background: #fff;
+}
+
+.teacher-admin-form textarea {
+  resize: vertical;
+}
+
+.teacher-admin-switches,
+.teacher-admin-form-actions,
+.teacher-account-actions,
+.teacher-account-tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.teacher-admin-switches label {
+  display: inline-flex;
+  grid-template-columns: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.teacher-admin-switches input {
+  width: auto;
+}
+
+.teacher-admin-form-actions {
+  justify-content: flex-end;
+}
+
+.teacher-admin-form-actions span {
+  margin-right: auto;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.teacher-admin-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.teacher-admin-summary div {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.teacher-admin-summary strong {
+  color: #0f766e;
+  font-size: 22px;
+}
+
+.teacher-admin-summary span,
+.teacher-account-tags span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.teacher-account-list {
+  display: grid;
+  gap: 12px;
+}
+
+.teacher-account-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.teacher-account-main {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.teacher-account-avatar {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: #0f766e;
+  color: #fff;
+  font-weight: 800;
+}
+
+.teacher-account-desc {
+  max-height: 4.9em;
+  overflow: hidden;
+}
+
+.teacher-account-actions {
+  justify-content: flex-end;
+}
+
+.teacher-detail-loading,
+.teacher-detail-content {
+  min-height: 220px;
+}
+
+.teacher-detail-loading {
+  display: grid;
+  place-items: center;
+  color: #64748b;
+}
+
+.teacher-detail-content {
+  display: grid;
+  gap: 16px;
+}
+
+.teacher-detail-overview {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) repeat(4, minmax(86px, 0.2fr));
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.teacher-detail-overview > div {
+  display: grid;
+  gap: 4px;
+  align-content: center;
+}
+
+.teacher-detail-overview strong {
+  color: #111827;
+  font-size: 18px;
+}
+
+.teacher-detail-overview span,
+.teacher-detail-meta {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.teacher-detail-stat {
+  justify-items: end;
+}
+
+.teacher-detail-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.teacher-detail-fields div,
+.teacher-detail-item {
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.teacher-detail-fields dt {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.teacher-detail-fields dd {
+  margin: 5px 0 0;
+  color: #111827;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.teacher-detail-field-wide {
+  grid-column: 1 / -1;
+}
+
+.teacher-detail-list {
+  display: grid;
+  gap: 12px;
+}
+
+.teacher-detail-item {
+  display: grid;
+  gap: 8px;
+}
+
+.teacher-detail-item-head,
+.teacher-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.teacher-detail-item-head {
+  justify-content: space-between;
+}
+
+.teacher-detail-item p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.teacher-detail-meta a {
+  color: #0f766e;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.teacher-detail-table {
+  overflow-x: auto;
+}
+
+.teacher-detail-table table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+.teacher-detail-table th,
+.teacher-detail-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  vertical-align: top;
+}
+
+.teacher-detail-table th {
+  color: #374151;
+  font-size: 13px;
+  background: #f8fafc;
+}
+
+.teacher-detail-table td {
+  color: #111827;
+  font-size: 13px;
+}
+
+@media (max-width: 1080px) {
+  .teacher-admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-admin-form {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .teacher-admin-form-grid,
+  .teacher-admin-summary,
+  .teacher-detail-overview,
+  .teacher-detail-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-admin-panel-head,
+  .teacher-admin-form-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

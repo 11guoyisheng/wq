@@ -1,0 +1,209 @@
+/* Modern Chinese board refresh */
+.board-scene {
+  padding: 0 46px 0 152px;
+}
+
+.board-scene::before {
+  left: 64px;
+  right: 12px;
+  top: 24px;
+  bottom: 22px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(52, 81, 73, 0.12), rgba(255, 255, 255, 0.34) 22%, rgba(161, 139, 102, 0.16) 82%, transparent 90%),
+    repeating-linear-gradient(0deg, rgba(76, 63, 47, 0.035) 0 1px, transparent 1px 8px);
+}
+
+.image-board-shell {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 920px);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0;
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 8px;
+  background: #2c1a10 var(--board-image) center / cover no-repeat;
+  box-shadow:
+    0 22px 46px rgba(38, 24, 13, 0.28),
+    0 0 0 1px rgba(65, 42, 25, 0.18);
+}
+
+.image-board-shell::before {
+  display: none;
+}
+
+.image-board-shell::after {
+  display: none;
+}
+
+.image-board-shell.compact {
+  width: min(100%, 560px);
+  padding: 0;
+}
+
+.image-board-shell .go-board {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  grid-template-columns: none !important;
+  grid-template-rows: none !important;
+}
+
+.image-board-shell .go-board::before,
+.image-board-shell .go-board::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.image-board-shell .go-board::before {
+  display: none;
+}
+
+.image-board-shell .go-board::after {
+  display: none;
+}
+
+.image-board-shell .grid-lines {
+  display: none;
+}
+
+.grid-lines line {
+  stroke: rgba(45, 39, 30, 0.68);
+  stroke-width: 0.92;
+}
+
+.image-board-shell .go-point {
+  position: absolute;
+  width: var(--point-size);
+  height: var(--point-size);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.image-board-shell .go-point.star::before {
+  display: none;
+}
+
+.stone {
+  position: relative;
+  z-index: 3;
+  width: 80%;
+  height: 80%;
+  box-shadow: 0 7px 12px rgba(56, 39, 21, 0.24);
+}
+
+.stone.black {
+  background:
+    radial-gradient(circle at 32% 25%, rgba(255, 255, 255, 0.34), transparent 15%),
+    radial-gradient(circle at 40% 36%, #47443f, #11100f 68%, #050504 100%);
+  box-shadow:
+    inset -7px -9px 13px rgba(0, 0, 0, 0.52),
+    inset 4px 4px 9px rgba(255, 255, 255, 0.08),
+    0 8px 13px rgba(53, 35, 16, 0.34);
+}
+
+.stone.white {
+  border: 1px solid rgba(142, 132, 116, 0.66);
+  background:
+    radial-gradient(circle at 31% 23%, #fff, #f7f3ea 42%, #d8d0c2 76%, #beb3a2 100%);
+  box-shadow:
+    inset -5px -8px 12px rgba(71, 55, 35, 0.18),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.78),
+    0 8px 13px rgba(53, 35, 16, 0.22);
+}
+
+.go-board.turn-black .go-point.empty:not(:disabled):hover::after,
+.go-board.turn-white .go-point.empty:not(:disabled):hover::after {
+  width: 76%;
+  height: 76%;
+  opacity: 0.2;
+  box-shadow: 0 0 0 4px rgba(49, 90, 82, 0.16);
+}
+
+.go-point.last .stone::after {
+  width: 28%;
+  height: 28%;
+  margin: 36%;
+  background: #b63b32;
+  box-shadow: 0 0 0 2px rgba(255, 235, 218, 0.66);
+}
+
+.go-point.answer::after,
+.editor-point.answer::after {
+  border-color: #b63b32;
+  box-shadow: 0 0 0 4px rgba(182, 59, 50, 0.12);
+}
+
+.go-point.dead .stone {
+  opacity: 0.55;
+}
+
+.dead-stone-mark {
+  position: absolute;
+  z-index: 5;
+  width: 58%;
+  height: 58%;
+  pointer-events: none;
+}
+
+.dead-stone-mark::before,
+.dead-stone-mark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(185, 36, 36, 0.92);
+  transform-origin: center;
+}
+
+.dead-stone-mark::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.dead-stone-mark::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+@media (max-width: 1080px) {
+  .board-scene {
+    padding: 0;
+  }
+
+  .image-board-shell {
+    width: min(100%, 760px);
+  }
+}
+
+@media (max-width: 760px) {
+  .image-board-shell {
+    padding: 0;
+    box-shadow:
+      0 16px 32px rgba(38, 24, 13, 0.24),
+      0 0 0 1px rgba(65, 42, 25, 0.16);
+  }
+
+  .image-board-shell::before {
+    inset: 9px;
+    opacity: 0.48;
+  }
+
+  .image-board-shell::after {
+    display: none;
+  }
+
+  .image-board-shell .go-board::after {
+    width: 24px;
+    height: 24px;
+  }
+}

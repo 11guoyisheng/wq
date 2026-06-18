@@ -1,0 +1,257 @@
+.alipay-demo-page {
+  display: grid;
+  gap: 24px;
+}
+
+.alipay-demo-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(72, 63, 49, 0.18);
+}
+
+.alipay-demo-kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #1677ff;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.alipay-demo-toolbar h2 {
+  margin: 0;
+  color: #161b22;
+  font-size: 32px;
+  letter-spacing: 0;
+}
+
+.alipay-demo-toolbar p {
+  margin: 10px 0 0;
+  color: #5d6472;
+}
+
+.alipay-demo-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) minmax(420px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.alipay-demo-grid.is-return-view {
+  grid-template-columns: minmax(420px, 760px);
+  justify-content: end;
+}
+
+.alipay-demo-grid.is-return-view .alipay-demo-form {
+  display: none;
+}
+
+.alipay-demo-form,
+.alipay-demo-result {
+  border: 1px solid rgba(85, 101, 124, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 32px rgba(45, 56, 74, 0.1);
+}
+
+.alipay-demo-form {
+  display: grid;
+  gap: 18px;
+  padding: 22px;
+}
+
+.alipay-demo-form label {
+  display: grid;
+  gap: 8px;
+  color: #242b36;
+  font-weight: 700;
+}
+
+.alipay-demo-form input,
+.alipay-demo-form select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(84, 96, 116, 0.28);
+  border-radius: 6px;
+  background: #fff;
+  color: #151a21;
+  font-size: 15px;
+}
+
+.amount-row {
+  display: grid;
+  grid-template-columns: 1fr 52px;
+  gap: 10px;
+  align-items: center;
+}
+
+.amount-row span {
+  color: #5d6472;
+  font-weight: 800;
+}
+
+.alipay-demo-form .el-button--primary {
+  --el-button-bg-color: #1677ff;
+  --el-button-border-color: #1677ff;
+  --el-button-hover-bg-color: #0f66df;
+  --el-button-hover-border-color: #0f66df;
+}
+
+.alipay-demo-message {
+  margin: 0;
+  color: #b34337;
+  line-height: 1.6;
+}
+
+.alipay-demo-result {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  outline: none;
+}
+
+.alipay-qr-layout {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.alipay-qr-frame {
+  border-color: rgba(22, 119, 255, 0.22);
+}
+
+.qr-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 292px;
+  height: 292px;
+  border: 1px solid rgba(84, 96, 116, 0.2);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.qr-frame canvas {
+  width: 260px;
+  height: 260px;
+}
+
+.qr-placeholder {
+  position: absolute;
+  inset: 16px;
+  display: grid;
+  place-items: center;
+  color: #5d6472;
+  background: rgba(242, 246, 252, 0.86);
+  font-weight: 700;
+}
+
+.alipay-brand-panel {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-width: 180px;
+  padding: 20px;
+  border: 1px solid rgba(22, 119, 255, 0.2);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(22, 119, 255, 0.1), rgba(31, 184, 132, 0.1));
+  color: #12315d;
+}
+
+.alipay-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  background: #1677ff;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.alipay-brand-panel strong {
+  color: #101722;
+  font-size: 22px;
+}
+
+.alipay-brand-panel small {
+  margin-top: 6px;
+  color: #5d6472;
+  font-weight: 700;
+}
+
+.alipay-page-pay-panel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid rgba(22, 119, 255, 0.2);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(22, 119, 255, 0.1), rgba(31, 184, 132, 0.1));
+  color: #12315d;
+}
+
+.alipay-page-pay-panel strong,
+.alipay-page-pay-panel small {
+  display: block;
+}
+
+.alipay-page-pay-panel strong {
+  color: #101722;
+  font-size: 22px;
+}
+
+.alipay-page-pay-panel small {
+  margin-top: 6px;
+  color: #5d6472;
+  font-weight: 700;
+}
+
+.alipay-demo-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.payment-order-meta {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.payment-order-meta div {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  min-width: 0;
+}
+
+.payment-order-meta dt {
+  color: #647083;
+}
+
+.payment-order-meta dd {
+  min-width: 0;
+  margin: 0;
+  color: #151a21;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .alipay-demo-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .alipay-demo-grid {
+    grid-template-columns: 1fr;
+  }
+}

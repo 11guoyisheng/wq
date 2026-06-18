@@ -1,0 +1,51 @@
+
+> go-game-frontend@1.0.0 dev
+> vite --host 0.0.0.0 --port 5173
+
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m426[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.140.1:[1m5173[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.12.1:[1m5173[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://10.3.102.242:[1m5173[22m/[39m
+[2m21:31:04[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/router/index.js[22m
+[2m21:31:43[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityDetailView.vue[22m
+[2m21:32:28[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityDetailView.vue[22m
+[2m21:32:52[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m21:33:41[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityScheduleView.vue[22m
+[2m21:34:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/activity.css[22m
+[2m21:45:58[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityScheduleView.vue[22m
+[2m21:45:58[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityDetailView.vue[22m
+[2m21:55:32[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityScheduleView.vue[22m
+[2m21:56:18[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityScheduleView.vue[22m
+[2m22:48:18[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.vue, /src/views/BattleView.vue, /src/views/PuzzleView.vue, /src/views/AdminVideoReviewView.vue, /src/views/AdminPuzzleView.vue, /src/views/VideoLearningView.vue, /src/views/AdminVideoTypeManageView.vue, /src/views/AdminPuzzleTypeManageView.vue, /src/views/DocumentLearningView.vue, /src/views/AdminDocumentManageView.vue, /src/views/FamousGameRecordsView.vue, /src/views/FamousGameRecordDetailView.vue, /src/views/AdminFamousGameRecordManageView.vue, /src/views/AdminFamousGameRecordCreateView.vue, /src/views/AdminFamousGameRecordEditView.vue, /src/views/LeaderboardView.vue, /src/views/ProfileView.vue, /src/views/MyCoursesView.vue, /src/views/MyPaymentOrdersView.vue, /src/views/GameReplayView.vue, /src/views/KataGoDemoView.vue, /src/views/PrivateChatView.vue, /src/views/CommunityView.vue, /src/views/AdminCommunityManageView.vue, /src/views/AdminActivityTypeManageView.vue, /src/views/PaymentTestView.vue, /src/views/AlipayNativeDemoView.vue, /src/views/TeacherMarketplaceView.vue, /src/views/AdminAccountManageView.vue, /src/views/TeacherStudioView.vue, /src/views/AdminTeacherAccountManageView.vue, /src/views/AdminPaymentOrderManageView.vue, /src/views/TeacherLiveRoomView.vue, /src/views/TeacherMaterialPreviewView.vue, /src/components/TeacherMaterialMarkdownPreview.vue, /src/views/ActivityView.vue, /src/views/ActivityDetailView.vue, /src/views/AdminActivityManageView.vue, /src/views/AdminActivityManageView.vue?t=check2, /src/views/ActivityDetailView.vue?t=check2, /src/views/AdminActivityManageView.vue?t=check3, /src/views/ActivityDetailView.vue?t=check3, /src/views/ActivityScheduleView.vue, /src/components/AppHeader.vue, /src/views/AuthView.vue[22m
+[2m22:48:58[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityView.vue, /src/views/ActivityDetailView.vue, /src/views/AdminActivityManageView.vue, /src/views/AdminActivityManageView.vue?t=check2, /src/views/ActivityDetailView.vue?t=check2, /src/views/AdminActivityManageView.vue?t=check3, /src/views/ActivityDetailView.vue?t=check3, /src/views/ActivityScheduleView.vue[22m
+[2m22:50:05[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.vue[22m
+[2m22:52:14[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityDetailView.vue[22m
+[2m22:52:41[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityView.vue, /src/views/ActivityDetailView.vue, /src/views/AdminActivityManageView.vue, /src/views/AdminActivityManageView.vue?t=check2, /src/views/ActivityDetailView.vue?t=check2, /src/views/AdminActivityManageView.vue?t=check3, /src/views/ActivityDetailView.vue?t=check3, /src/views/ActivityScheduleView.vue[22m
+[2m22:53:12[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityDetailView.vue[22m
+[2m22:53:50[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/activity.css[22m
+[2m22:57:53[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m22:58:48[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m22:59:33[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m22:59:57[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m23:00:41[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m23:01:18[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m23:17:06[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.vue, /src/views/BattleView.vue, /src/views/PuzzleView.vue, /src/views/AdminVideoReviewView.vue, /src/views/AdminPuzzleView.vue, /src/views/VideoLearningView.vue, /src/views/AdminVideoTypeManageView.vue, /src/views/AdminPuzzleTypeManageView.vue, /src/views/DocumentLearningView.vue, /src/views/AdminDocumentManageView.vue, /src/views/FamousGameRecordsView.vue, /src/views/FamousGameRecordDetailView.vue, /src/views/AdminFamousGameRecordManageView.vue, /src/views/AdminFamousGameRecordCreateView.vue, /src/views/AdminFamousGameRecordEditView.vue, /src/views/LeaderboardView.vue, /src/views/ProfileView.vue, /src/views/MyCoursesView.vue, /src/views/MyPaymentOrdersView.vue, /src/views/GameReplayView.vue, /src/views/KataGoDemoView.vue, /src/views/PrivateChatView.vue, /src/views/CommunityView.vue, /src/views/AdminCommunityManageView.vue, /src/views/AdminActivityTypeManageView.vue, /src/views/PaymentTestView.vue, /src/views/AlipayNativeDemoView.vue, /src/views/TeacherMarketplaceView.vue, /src/views/AdminAccountManageView.vue, /src/views/TeacherStudioView.vue, /src/views/AdminTeacherAccountManageView.vue, /src/views/AdminPaymentOrderManageView.vue, /src/views/TeacherLiveRoomView.vue, /src/views/TeacherMaterialPreviewView.vue, /src/components/TeacherMaterialMarkdownPreview.vue, /src/views/ActivityView.vue, /src/views/ActivityDetailView.vue, /src/views/AdminActivityManageView.vue, /src/views/AdminActivityManageView.vue?t=check2, /src/views/ActivityDetailView.vue?t=check2, /src/views/AdminActivityManageView.vue?t=check3, /src/views/ActivityDetailView.vue?t=check3, /src/views/ActivityScheduleView.vue, /src/components/AppHeader.vue, /src/views/AuthView.vue[22m
+[2m23:18:20[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityView.vue, /src/views/ActivityDetailView.vue, /src/views/AdminActivityManageView.vue, /src/views/AdminActivityManageView.vue?t=check2, /src/views/ActivityDetailView.vue?t=check2, /src/views/AdminActivityManageView.vue?t=check3, /src/views/ActivityDetailView.vue?t=check3, /src/views/ActivityScheduleView.vue[22m
+[2m23:18:52[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityView.vue, /src/views/ActivityDetailView.vue, /src/views/AdminActivityManageView.vue, /src/views/AdminActivityManageView.vue?t=check2, /src/views/ActivityDetailView.vue?t=check2, /src/views/AdminActivityManageView.vue?t=check3, /src/views/ActivityDetailView.vue?t=check3, /src/views/ActivityScheduleView.vue[22m
+[2m23:19:19[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityView.vue, /src/views/ActivityDetailView.vue, /src/views/AdminActivityManageView.vue, /src/views/AdminActivityManageView.vue?t=check2, /src/views/ActivityDetailView.vue?t=check2, /src/views/AdminActivityManageView.vue?t=check3, /src/views/ActivityDetailView.vue?t=check3, /src/views/ActivityScheduleView.vue[22m
+[2m23:22:27[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m23:22:53[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m23:23:46[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m23:24:09[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m23:24:43[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/activity.css[22m
+[2m23:25:16[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityDetailView.vue[22m
+[2m23:25:48[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/ActivityDetailView.vue[22m
+[2m23:31:06[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m23:31:22[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m23:31:39[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/BoardGrid.vue[22m
+[2m23:31:57[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m
+[2m23:35:11[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/activity.css[22m
+[2m23:38:34[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/AdminActivityManageView.vue[22m

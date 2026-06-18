@@ -1,0 +1,581 @@
+.standalone-shell {
+  width: min(1480px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px clamp(16px, 3vw, 42px) 36px;
+}
+
+.teacher-standalone-shell {
+  background:
+    linear-gradient(180deg, rgba(248, 250, 252, 0.92), rgba(241, 245, 249, 0.96)),
+    #f8fafc;
+}
+
+.standalone-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  border: 1px solid rgba(15, 118, 110, 0.16);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+}
+
+.standalone-topbar span {
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.standalone-topbar h1 {
+  margin-top: 4px;
+  color: #111827;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.standalone-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.teacher-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.teacher-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid rgba(31, 41, 55, 0.1);
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f8fafc 0%, #edf7f3 52%, #fff7ed 100%);
+}
+
+.teacher-hero span,
+.teacher-detail-head span {
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.teacher-hero h2,
+.teacher-detail-head h2 {
+  margin: 6px 0 8px;
+  color: #111827;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.teacher-hero p,
+.teacher-detail-head p {
+  max-width: 760px;
+  margin: 0;
+  color: #475569;
+  line-height: 1.8;
+}
+
+.teacher-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.teacher-list-full,
+.teacher-detail-full {
+  width: 100%;
+}
+
+.teacher-list-panel,
+.teacher-detail-panel,
+.studio-card {
+  border: 1px solid rgba(31, 41, 55, 0.1);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.teacher-list-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.teacher-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.teacher-filter input,
+.studio-form input,
+.studio-form textarea,
+.studio-form select {
+  width: 100%;
+  border: 1px solid #d6dde8;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #111827;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.teacher-list-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.teacher-summary-card {
+  min-height: 190px;
+  cursor: default;
+}
+
+.teacher-summary-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.teacher-summary-bio {
+  display: -webkit-box;
+  margin: 4px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.6;
+}
+
+.teacher-summary-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.teacher-list-card.active,
+.teacher-list-card:hover {
+  border-color: #0f766e;
+  background: #f0fdfa;
+}
+
+.teacher-avatar {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: #0f766e;
+  color: #fff;
+  font-weight: 800;
+}
+
+.teacher-list-card h3,
+.teacher-course-card h3,
+.studio-card h3 {
+  margin: 0;
+  color: #111827;
+}
+
+.teacher-list-card p,
+.teacher-list-card span,
+.teacher-course-card p,
+.course-meta,
+.studio-card span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.teacher-detail-panel {
+  min-height: 520px;
+  padding: 20px;
+}
+
+.teacher-detail-toolbar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+
+.teacher-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.teacher-specialty {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #ecfeff;
+  color: #0e7490;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.teacher-course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.teacher-course-card {
+  display: flex;
+  min-height: 230px;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.course-card-top,
+.course-actions,
+.course-detail-meta,
+.studio-card-head,
+.studio-course-row,
+.studio-student-row,
+.studio-live-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.course-card-top span {
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.course-card-top strong {
+  color: #b45309;
+}
+
+.course-meta,
+.course-detail-meta {
+  flex-wrap: wrap;
+}
+
+.course-actions {
+  margin-top: auto;
+}
+
+.teacher-empty {
+  padding: 20px;
+  color: #64748b;
+  text-align: center;
+}
+
+.dialog-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dialog-title span {
+  color: #0f766e;
+  font-size: 13px;
+}
+
+.dialog-title strong {
+  font-size: 20px;
+}
+
+.course-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.material-list,
+.live-list,
+.studio-material-row {
+  display: grid;
+  gap: 8px;
+}
+
+.material-list > a,
+.live-list a,
+.studio-material-row > a,
+.material-download-row > a:first-child {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) minmax(120px, auto);
+  gap: 10px;
+  align-items: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #111827;
+  text-decoration: none;
+}
+
+.material-list > a span,
+.material-download-row > a:first-child span,
+.live-list a span {
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.material-list > a small,
+.material-download-row > a:first-child small,
+.live-list a small {
+  color: #64748b;
+}
+
+.material-download-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.material-download-row > a:last-child {
+  min-width: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(15, 118, 110, 0.24);
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.teacher-tabs {
+  padding: 18px;
+  border: 1px solid rgba(31, 41, 55, 0.1);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.teacher-permission-panel {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid rgba(31, 41, 55, 0.1);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.teacher-permission-panel h3 {
+  margin: 0;
+  color: #111827;
+}
+
+.teacher-permission-panel p {
+  max-width: 720px;
+  margin: 0;
+  color: #64748b;
+  line-height: 1.75;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.studio-card {
+  padding: 18px;
+}
+
+.studio-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.studio-card-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.studio-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.studio-course-row,
+.studio-student-row,
+.studio-live-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.studio-course-row {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.student-manage-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px);
+  gap: 16px;
+}
+
+.course-student-head span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.course-student-panel {
+  padding-top: 8px;
+}
+
+.course-student-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 8px;
+}
+
+.course-student-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.floating-student-dialog {
+  position: fixed;
+  right: clamp(16px, 3vw, 36px);
+  bottom: clamp(16px, 3vw, 36px);
+  z-index: 30;
+  width: min(680px, calc(100vw - 32px));
+  max-height: min(620px, calc(100vh - 48px));
+  overflow: auto;
+  border: 1px solid rgba(15, 118, 110, 0.2);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.18);
+}
+
+.floating-dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  cursor: move;
+  user-select: none;
+}
+
+.floating-dialog-head .el-button {
+  cursor: pointer;
+}
+
+.dialog-student-panel {
+  padding: 14px 16px 16px;
+}
+
+.studio-course-row > div:first-child,
+.studio-student-row > div:first-child,
+.studio-live-row > div:first-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.student-detail-meta {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.studio-material-row {
+  flex-basis: 100%;
+}
+
+.studio-material-row > a,
+.studio-material-row .material-download-row > a:first-child {
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 13px;
+}
+
+.material-form {
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .standalone-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .standalone-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .teacher-hero,
+  .teacher-detail-head,
+  .course-card-top,
+  .course-actions,
+  .studio-card-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .teacher-layout,
+  .studio-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .material-list > a,
+  .material-download-row,
+  .live-list a {
+    grid-template-columns: 1fr;
+  }
+}

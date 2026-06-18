@@ -1,0 +1,1188 @@
+/* ===========================
+   社区页面 — 棋友动态与题目广场
+   设计语言匹配 app-shell.css
+   =========================== */
+
+/* ---- 页面主容器 ---- */
+.community-page {
+  display: grid;
+  gap: 24px;
+}
+
+/* ---- Hero 横幅 ---- */
+.community-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  min-height: 200px;
+  border: 1px solid rgba(120, 98, 72, 0.2);
+  border-radius: 10px;
+  background:
+    linear-gradient(90deg, rgba(255, 252, 245, 0.96), rgba(247, 240, 228, 0.84) 55%, rgba(47, 99, 91, 0.11)),
+    repeating-linear-gradient(0deg, rgba(118, 93, 61, 0.035) 0 1px, transparent 1px 10px);
+  box-shadow: 0 18px 40px rgba(53, 44, 31, 0.12);
+  padding: clamp(24px, 4vw, 44px);
+}
+
+.community-hero::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(47, 99, 91, 0.36), transparent);
+  pointer-events: none;
+}
+
+.community-hero::after {
+  content: "";
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+  width: 104px;
+  height: 104px;
+  border: 2px solid rgba(189, 58, 50, 0.68);
+  border-radius: 4px;
+  opacity: 0.16;
+  transform: rotate(6deg);
+  pointer-events: none;
+}
+
+.community-kicker {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border: 1px solid rgba(189, 58, 50, 0.36);
+  border-radius: 999px;
+  background: rgba(189, 58, 50, 0.08);
+  color: #a64632;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+.community-hero h2 {
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+  color: #19140f;
+  font-family: "STKaiti", "KaiTi", "FangSong", serif;
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.05;
+}
+
+.community-hero p {
+  position: relative;
+  z-index: 1;
+  max-width: 540px;
+  margin-top: 10px;
+  color: #62584d;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.community-hero-stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 106px);
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.community-hero-stats div {
+  display: grid;
+  gap: 4px;
+  min-height: 82px;
+  place-items: center;
+  border: 1px solid rgba(118, 93, 61, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 252, 245, 0.78);
+  padding: 10px 16px;
+}
+
+.community-hero-stats strong {
+  color: #2f635b;
+  font-family: "STKaiti", "KaiTi", "FangSong", serif;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.community-hero-stats span {
+  color: #6b6257;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+/* ---- Hero 右侧发布按钮区域 ---- */
+.community-hero-side {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+
+.community-hero-side .el-button {
+  min-height: 50px;
+  min-width: 160px;
+  margin-left: 0 !important;
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: 16px;
+  border-color: #2f635b;
+  background: linear-gradient(180deg, #356d64, #244f49);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(47, 99, 91, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.community-hero-side .el-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(47, 99, 91, 0.28);
+}
+
+/* ---- 发布弹窗 ---- */
+.community-publisher-dialog .el-dialog__body {
+  max-height: min(74vh, 760px);
+  overflow: auto;
+  padding-top: 6px;
+}
+
+.community-publisher {
+  display: grid;
+  gap: 18px;
+}
+
+.community-publisher-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: start;
+}
+
+.community-publisher-head h3 {
+  color: #19140f;
+  font-family: "STKaiti", "KaiTi", "FangSong", serif;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.community-publisher-head p {
+  margin-top: 5px;
+  color: #6b6257;
+  font-size: 14px;
+}
+
+/* ---- 发布类型切换 ---- */
+.community-kind-switch {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 6px;
+  border: 1px solid rgba(118, 93, 61, 0.18);
+  border-radius: 10px;
+  background: rgba(247, 240, 228, 0.74);
+  padding: 5px;
+}
+
+.community-kind-switch button {
+  min-height: 38px;
+  min-width: 80px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #6b6257;
+  padding: 0 16px;
+  font-weight: 900;
+  font-size: 15px;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.community-kind-switch button.active {
+  background: #fff;
+  color: #2f635b;
+  box-shadow: 0 5px 16px rgba(31, 24, 15, 0.1);
+}
+
+/* ---- 发布表单 ---- */
+.community-publisher-form {
+  display: grid;
+  gap: 16px;
+}
+
+.community-publisher-fields {
+  display: grid;
+  grid-template-columns: minmax(240px, 380px) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.community-publisher-fields textarea {
+  min-height: 100px;
+}
+
+/* ---- 图片上传 ---- */
+.community-image-upload {
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.community-image-input {
+  display: none;
+}
+
+.community-image-picker {
+  display: grid;
+  gap: 6px;
+  min-height: 88px;
+  border: 1px dashed rgba(47, 99, 91, 0.38);
+  border-radius: 10px;
+  background: rgba(47, 99, 91, 0.06);
+  color: #2a2219;
+  padding: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.community-image-picker:hover {
+  border-color: rgba(47, 99, 91, 0.6);
+  background: rgba(47, 99, 91, 0.10);
+}
+
+.community-image-picker span {
+  font-weight: 900;
+}
+
+.community-image-picker small {
+  color: #6b6257;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.community-image-preview {
+  display: grid;
+  grid-template-columns: 120px auto;
+  gap: 14px;
+  align-items: center;
+  min-height: 88px;
+  border: 1px solid rgba(118, 93, 61, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 252, 245, 0.7);
+  padding: 12px;
+}
+
+.community-image-preview img {
+  width: 120px;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.community-image-preview button {
+  width: fit-content;
+  border: 1px solid rgba(166, 70, 50, 0.26);
+  border-radius: 8px;
+  background: rgba(166, 70, 50, 0.08);
+  color: #c74036;
+  padding: 8px 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.community-image-preview button:hover {
+  background: rgba(166, 70, 50, 0.16);
+}
+
+/* ---- 题目编辑器 ---- */
+.community-problem-builder {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  gap: 18px;
+  border: 1px solid rgba(47, 99, 91, 0.2);
+  border-radius: 10px;
+  background:
+    linear-gradient(135deg, rgba(47, 99, 91, 0.06), transparent 46%),
+    rgba(255, 252, 245, 0.66);
+  padding: 18px;
+}
+
+.community-builder-controls {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.community-builder-controls label span {
+  display: block;
+  margin-bottom: 4px;
+  color: #6b6257;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.community-builder-body {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+/* ---- 编辑工具栏 ---- */
+.community-tool-strip {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 6px;
+  width: fit-content;
+  border: 1px solid rgba(118, 93, 61, 0.18);
+  border-radius: 10px;
+  background: rgba(247, 240, 228, 0.74);
+  padding: 4px;
+}
+
+.community-tool-strip button {
+  min-height: 36px;
+  min-width: 72px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #6b6257;
+  padding: 0 14px;
+  font-weight: 900;
+  font-size: 14px;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.community-tool-strip button.active {
+  background: #fff;
+  color: #2f635b;
+  box-shadow: 0 5px 14px rgba(31, 24, 15, 0.1);
+}
+
+/* ---- 棋盘编辑器 ---- */
+.community-board-editor {
+  width: min(100%, 500px);
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(70, 62, 48, 0.24);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.42), transparent 22%),
+    repeating-linear-gradient(90deg, rgba(108, 74, 33, 0.045) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 34px),
+    linear-gradient(135deg, #ead49c, #e0b86e 52%, #cf9650);
+  padding: 10px;
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 226, 0.52);
+}
+
+.community-board-grid {
+  width: 100%;
+  height: 100%;
+}
+
+.community-editor-point {
+  cursor: pointer;
+}
+
+.community-editor-point .stone {
+  width: 78%;
+  height: 78%;
+}
+
+/* ---- 发布操作栏 ---- */
+.community-publisher-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  border-top: 1px solid rgba(118, 93, 61, 0.14);
+  padding-top: 16px;
+}
+
+.community-publisher-actions span {
+  color: #6b6257;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.community-publisher-actions .el-button {
+  min-height: 44px;
+  margin-left: 0 !important;
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: 15px;
+}
+
+/* ---- 主面板布局 ---- */
+.community-main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.community-main-grid.detail-only {
+  width: min(100%, 1480px);
+  margin: 0 auto;
+}
+
+/* ---- 内容流面板 ---- */
+.community-feed-panel {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+
+/* ---- 面板头部装饰 ---- */
+.community-feed-head,
+.community-section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: start;
+}
+
+.community-feed-head h3,
+.community-section-head h3 {
+  color: #19140f;
+  font-family: "STKaiti", "KaiTi", "FangSong", serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.community-feed-head p,
+.community-section-head p {
+  margin-top: 6px;
+  color: #6b6257;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.community-section-head span {
+  color: #6b6257;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ---- 筛选栏 ---- */
+.community-feed-actions {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 12px;
+}
+
+.community-filter-select {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 260px);
+  margin: 14px 0;
+}
+
+.community-feed-actions .community-filter-select {
+  width: 180px;
+  margin: 0;
+}
+
+.community-filter-select span {
+  color: #6b6257;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.community-filter-select select {
+  min-height: 44px;
+  border: 1px solid rgba(118, 93, 61, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 252, 245, 0.84);
+  color: #2a2219;
+  padding: 0 14px;
+  font: inherit;
+  font-weight: 800;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.community-filter-select select:focus {
+  outline: 0;
+  border-color: rgba(47, 99, 91, 0.6);
+  box-shadow: 0 0 0 3px rgba(47, 99, 91, 0.11);
+}
+
+/* ---- 刷新按钮 ---- */
+.community-feed-actions .el-button {
+  min-height: 44px;
+  min-width: 44px;
+  margin-left: 0 !important;
+  border-radius: 10px;
+  font-weight: 800;
+  border-color: rgba(118, 93, 61, 0.22);
+  background: rgba(255, 252, 245, 0.78);
+  color: #5f574d;
+}
+
+/* ---- 帖子列表 ---- */
+.community-post-list {
+  display: grid;
+  gap: 14px;
+}
+
+/* ---- 帖子卡片 ---- */
+.community-post-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 220px);
+  gap: 10px;
+  align-items: start;
+  width: 100%;
+  border: 1px solid rgba(118, 93, 61, 0.16);
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.88), rgba(248, 241, 230, 0.66)),
+    rgba(255, 252, 244, 0.74);
+  box-shadow: 0 10px 24px rgba(78, 58, 34, 0.08);
+  padding: 18px 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.community-post-item .community-post-type,
+.community-post-item strong,
+.community-post-item p,
+.community-post-item small,
+.community-post-item .community-post-metrics {
+  grid-column: 1;
+}
+
+.community-post-item.active,
+.community-post-item:hover {
+  border-color: rgba(47, 99, 91, 0.52);
+  background:
+    linear-gradient(180deg, rgba(241, 249, 240, 0.92), rgba(237, 242, 228, 0.72)),
+    rgba(255, 252, 244, 0.78);
+  box-shadow: 0 16px 34px rgba(53, 44, 31, 0.12);
+  transform: translateY(-2px);
+}
+
+.community-post-item strong {
+  color: #1e1712;
+  font-size: 19px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.community-post-item p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #62584d;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.community-post-item small {
+  color: #6b6257;
+  font-size: 13px;
+}
+
+/* ---- 帖子缩略图 ---- */
+.community-post-thumb {
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* ---- 帖子指标标签 ---- */
+.community-post-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.community-post-metrics b {
+  border-radius: 6px;
+  background: rgba(118, 93, 61, 0.08);
+  color: #6b6257;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ---- 帖子类型标签 ---- */
+.community-post-type {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border: 1px solid rgba(47, 99, 91, 0.24);
+  border-radius: 6px;
+  background: rgba(47, 99, 91, 0.08);
+  color: #2f635b;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* ---- 详情面板 ---- */
+.community-detail-panel {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  overflow: visible; /* 允许 sticky 评论正常工作，父级 panel 默认 overflow: hidden */
+}
+
+.community-detail-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+}
+
+.community-detail-head h2 {
+  margin-top: 8px;
+  color: #1e1712;
+  font-family: "STKaiti", "KaiTi", "FangSong", serif;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 800;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+
+.community-detail-head p {
+  margin-top: 6px;
+  color: #6b6257;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---- 详情操作按钮 ---- */
+.community-action-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.community-action-row .el-button,
+.community-comment-form .el-button,
+.community-puzzle-actions .el-button {
+  min-height: 40px;
+  margin-left: 0 !important;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.community-action-row .el-button--primary {
+  border-color: #2f635b;
+  background: linear-gradient(180deg, #356d64, #244f49);
+  color: #fff;
+}
+
+/* ---- 详情内容 ---- */
+.community-detail-body {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.community-detail-body.with-sidebar {
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 460px);
+  align-items: start;
+}
+
+.community-detail-body.with-sidebar .community-comments {
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.community-detail-primary {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* ---- 内容正文 ---- */
+.community-content {
+  color: #2a2219;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-bottom: 8px;
+}
+
+/* ---- 详情图片 ---- */
+.community-detail-image {
+  margin: -4px 0 4px;
+}
+
+.community-detail-image img {
+  display: block;
+  width: min(100%, 760px);
+  max-height: 520px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: rgba(247, 240, 228, 0.74);
+}
+
+/* ---- 题目区域 ---- */
+.community-puzzle-surface {
+  display: grid;
+  gap: 16px;
+  border: 1px solid rgba(47, 99, 91, 0.2);
+  border-radius: 10px;
+  background:
+    linear-gradient(135deg, rgba(47, 99, 91, 0.06), rgba(255, 252, 245, 0.72)),
+    rgba(255, 255, 255, 0.58);
+  padding: 20px;
+}
+
+.community-puzzle-surface .board-shell.compact {
+  width: min(100%, 720px);
+}
+
+.community-puzzle-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.community-puzzle-actions span {
+  color: #6b6257;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---- 评论区域 ---- */
+.community-comments {
+  display: grid;
+  gap: 18px;
+}
+
+/* ---- 评论表单（带头像） ---- */
+.community-comment-form {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.comment-form-avatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.86), transparent 34%),
+    linear-gradient(135deg, #2f695f, #d39a48);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.comment-form-body {
+  display: grid;
+  gap: 10px;
+}
+
+.comment-form-body textarea {
+  min-height: 88px;
+  border: 1px solid rgba(118, 93, 61, 0.2);
+  border-radius: 10px;
+  background: rgba(255, 252, 245, 0.7);
+  padding: 12px 14px;
+  resize: vertical;
+  font-size: 14px;
+  line-height: 1.6;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.comment-form-body textarea:focus {
+  background: #fff;
+  border-color: rgba(47, 99, 91, 0.5);
+  box-shadow: 0 0 0 3px rgba(47, 99, 91, 0.08);
+}
+
+.comment-form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.comment-form-hint {
+  color: #9a9085;
+  font-size: 13px;
+}
+
+/* ---- 评论区通用头像 ---- */
+.comment-avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.86), transparent 34%),
+    linear-gradient(135deg, #2f695f, #d39a48);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.comment-avatar.small {
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+}
+
+/* ---- 评论卡片 ---- */
+.community-comment {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.comment-body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  border: 1px solid rgba(118, 93, 61, 0.14);
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.88), rgba(248, 241, 230, 0.54)),
+    rgba(255, 252, 244, 0.74);
+  padding: 12px 14px;
+  transition: border-color 0.15s ease;
+}
+
+.comment-body:hover {
+  border-color: rgba(118, 93, 61, 0.26);
+}
+
+.community-comment-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.community-comment-meta strong {
+  color: #1e1712;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.community-comment-meta small {
+  color: #9a9085;
+  font-size: 12px;
+}
+
+.comment-body p {
+  color: #2a2219;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.comment-body > button {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  color: #6b6257;
+  padding: 0;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.comment-body > button:hover {
+  color: #2f635b;
+}
+
+/* ---- 回复表单 ---- */
+.community-reply-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.community-reply-form input {
+  min-height: 36px;
+  border: 1px solid rgba(118, 93, 61, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.community-reply-form .el-button {
+  min-height: 36px;
+  margin-left: 0 !important;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+/* ---- 回复嵌套 ---- */
+.community-replies {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(118, 93, 61, 0.08);
+}
+
+.community-comment.reply {
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.community-comment.reply .comment-body {
+  background: rgba(255, 252, 245, 0.6);
+  border-color: rgba(118, 93, 61, 0.08);
+  padding: 10px 12px;
+}
+
+/* ---- 评论列表间距 ---- */
+.community-comment-list {
+  display: grid;
+  gap: 14px;
+}
+
+/* ---- 空状态 ---- */
+.community-empty {
+  border: 1px dashed rgba(118, 93, 61, 0.26);
+  border-radius: 10px;
+  color: #6b6257;
+  padding: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.community-empty.large {
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+/* ===========================
+   管理后台样式
+   =========================== */
+.community-admin-workspace {
+  display: grid;
+  gap: 20px;
+}
+
+.community-admin-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.community-admin-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: end;
+}
+
+.community-admin-toolbar .community-filter-select {
+  width: min(260px, 100%);
+  margin: 0;
+}
+
+.community-admin-toolbar > span {
+  color: #6b6257;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.community-admin-list {
+  display: grid;
+  gap: 14px;
+}
+
+.community-admin-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+  border: 1px solid rgba(118, 93, 61, 0.18);
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.84), rgba(248, 241, 230, 0.64)),
+    rgba(255, 252, 244, 0.74);
+  box-shadow: 0 10px 24px rgba(78, 58, 34, 0.08);
+  padding: 16px 20px;
+}
+
+.community-admin-main {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.community-admin-card h3 {
+  color: #1e1712;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.community-admin-card p {
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #62584d;
+}
+
+.community-admin-card small {
+  color: #6b6257;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.community-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.community-admin-actions .el-button {
+  min-height: 38px;
+  margin-left: 0 !important;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+/* ===========================
+   响应式 — 中屏
+   =========================== */
+@media (max-width: 1180px) {
+  .community-publisher-fields,
+  .community-image-upload,
+  .community-problem-builder,
+  .community-detail-body.with-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .community-detail-body.with-sidebar .community-comments {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .community-hero-stats {
+    grid-template-columns: repeat(3, minmax(80px, 1fr));
+  }
+}
+
+/* ===========================
+   响应式 — 小屏
+   =========================== */
+@media (max-width: 760px) {
+  .community-hero,
+  .community-publisher-head,
+  .community-feed-head,
+  .community-detail-head,
+  .community-section-head,
+  .community-publisher-actions,
+  .community-puzzle-actions {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .community-hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .community-hero-side {
+    justify-items: stretch;
+  }
+
+  .community-hero-side .el-button {
+    width: 100%;
+  }
+
+  .community-feed-actions {
+    justify-content: stretch;
+  }
+
+  .community-feed-actions .community-filter-select {
+    width: 100%;
+  }
+
+  .community-kind-switch {
+    width: 100%;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .community-kind-switch button {
+    width: 100%;
+  }
+
+  .community-tool-strip {
+    width: 100%;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .community-tool-strip button {
+    padding: 0 8px;
+  }
+
+  .community-post-item {
+    grid-template-columns: 1fr;
+  }
+
+  .community-post-thumb {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .community-admin-toolbar {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .community-admin-card {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .community-hero h2 {
+    font-size: 30px;
+  }
+}

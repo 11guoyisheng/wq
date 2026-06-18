@@ -1,0 +1,533 @@
+.famous-record-workspace {
+  display: grid;
+  gap: 16px;
+}
+
+.famous-record-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.famous-record-list-panel,
+.famous-record-board-panel,
+.famous-record-admin-form,
+.famous-record-admin-list-panel {
+  min-width: 0;
+}
+
+.famous-record-search {
+  margin-bottom: 12px;
+}
+
+.famous-record-list,
+.famous-record-admin-list {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 10px;
+}
+
+.famous-record-library {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.famous-record-card {
+  display: grid;
+  gap: 14px;
+  border: 1px solid rgba(118, 93, 61, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 252, 245, 0.74);
+  padding: 16px;
+}
+
+.famous-record-card-main {
+  display: grid;
+  gap: 8px;
+}
+
+.famous-record-card-main h3,
+.famous-record-card-main p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.famous-record-card-main p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.famous-record-card-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  margin: 0;
+}
+
+.famous-record-card-meta div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.famous-record-card-meta dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.famous-record-card-meta dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.famous-record-card-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.famous-record-list-item {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  border: 1px solid rgba(118, 93, 61, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 252, 245, 0.74);
+  padding: 12px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.famous-record-list-item.active,
+.famous-record-list-item:hover {
+  border-color: rgba(47, 99, 91, 0.52);
+  background: rgba(47, 99, 91, 0.08);
+}
+
+.famous-record-list-item strong,
+.famous-record-list-item span,
+.famous-record-list-item small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.famous-record-list-item span,
+.famous-record-list-item small {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.famous-record-board-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.famous-record-detail-head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.famous-record-detail-head p {
+  margin-top: 6px;
+  color: var(--muted);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.famous-record-stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(420px, 1fr) minmax(260px, 340px);
+  gap: 18px;
+  align-items: start;
+}
+
+.famous-record-side,
+.famous-record-meta,
+.famous-record-current {
+  display: grid;
+  gap: 12px;
+}
+
+.famous-record-meta {
+  border: 1px solid rgba(118, 93, 61, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 252, 245, 0.68);
+  padding: 14px;
+}
+
+.famous-record-meta div {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.famous-record-meta span,
+.famous-record-current span {
+  color: var(--muted);
+}
+
+.famous-record-meta strong,
+.famous-record-current strong,
+.famous-record-current p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.famous-record-current {
+  border: 1px solid rgba(47, 99, 91, 0.2);
+  border-radius: 8px;
+  background: rgba(47, 99, 91, 0.07);
+  padding: 14px;
+}
+
+.famous-record-current p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.famous-record-playback-panel {
+  display: grid;
+  gap: 12px;
+  border: 1px solid rgba(118, 93, 61, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 252, 245, 0.66);
+  padding: 14px;
+}
+
+.famous-record-controls {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.famous-record-controls .el-button {
+  margin-left: 0 !important;
+  width: 100%;
+}
+
+.famous-record-slider {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.famous-record-move-panel {
+  display: grid;
+  gap: 10px;
+  border: 1px solid rgba(118, 93, 61, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 252, 245, 0.66);
+  padding: 14px;
+}
+
+.famous-record-move-panel h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.famous-record-moves {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  max-height: min(260px, calc(100vh - 560px));
+  min-height: 96px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.famous-record-moves button {
+  min-height: 36px;
+  border: 1px solid rgba(118, 93, 61, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 252, 245, 0.72);
+  color: var(--ink);
+  text-align: left;
+  padding: 7px 9px;
+  overflow-wrap: anywhere;
+}
+
+.famous-record-moves button.active,
+.famous-record-moves button:hover {
+  border-color: rgba(47, 99, 91, 0.54);
+  background: rgba(47, 99, 91, 0.1);
+}
+
+.famous-record-placeholder {
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.famous-record-placeholder strong {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.famous-record-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.famous-record-topbar-actions .el-button {
+  margin-left: 0 !important;
+}
+
+.famous-record-admin-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 480px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.famous-record-admin-form,
+.famous-record-edit-form {
+  display: grid;
+  gap: 14px;
+}
+
+.resource-fee-box {
+  display: grid;
+  gap: 10px;
+  border: 1px solid rgba(47, 99, 91, 0.2);
+  border-radius: 8px;
+  background: rgba(47, 99, 91, 0.06);
+  padding: 12px;
+}
+
+.resource-fee-box label {
+  margin: 0;
+}
+
+.resource-fee-box small {
+  color: var(--muted);
+}
+
+.resource-fee-box input:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.resource-admin-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.famous-record-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.famous-record-form-row.compact {
+  grid-template-columns: 110px 120px minmax(0, 1fr);
+}
+
+.famous-record-file-box {
+  min-height: 144px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  border: 1px dashed rgba(47, 99, 91, 0.42);
+  border-radius: 8px;
+  background: rgba(47, 99, 91, 0.06);
+  padding: 16px;
+  text-align: center;
+}
+
+.famous-record-file-box.ready {
+  border-style: solid;
+  background: rgba(47, 99, 91, 0.1);
+}
+
+.famous-record-file-box input {
+  display: none;
+}
+
+.famous-record-file-box .el-icon {
+  color: var(--accent);
+  font-size: 38px;
+}
+
+.famous-record-file-box small {
+  color: var(--muted);
+}
+
+.famous-record-manual-panel {
+  display: grid;
+  gap: 14px;
+  border: 1px solid rgba(47, 99, 91, 0.18);
+  border-radius: 8px;
+  background: rgba(47, 99, 91, 0.05);
+  padding: 14px;
+}
+
+.famous-record-manual-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.famous-record-manual-head h3 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.famous-record-manual-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.famous-record-manual-stage {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(220px, 280px);
+  gap: 14px;
+  align-items: start;
+}
+
+.famous-record-manual-side {
+  display: grid;
+  gap: 12px;
+}
+
+.famous-record-manual-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.famous-record-manual-actions .el-button {
+  margin-left: 0 !important;
+}
+
+.famous-record-manual-summary {
+  display: grid;
+  gap: 5px;
+  border: 1px solid rgba(118, 93, 61, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 252, 245, 0.72);
+  padding: 12px;
+}
+
+.famous-record-manual-summary span,
+.famous-record-manual-summary small {
+  color: var(--muted);
+}
+
+.famous-record-manual-summary strong {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.famous-record-manual-moves {
+  display: grid;
+  gap: 6px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.famous-record-manual-moves button {
+  min-height: 32px;
+  border: 1px solid rgba(118, 93, 61, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 252, 245, 0.74);
+  color: var(--ink);
+  text-align: left;
+  padding: 6px 8px;
+  overflow-wrap: anywhere;
+}
+
+.famous-record-sgf-textarea {
+  min-height: 160px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.famous-record-admin-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  border: 1px solid rgba(118, 93, 61, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 252, 245, 0.72);
+  padding: 14px;
+}
+
+.famous-record-admin-card h3,
+.famous-record-admin-card p,
+.famous-record-admin-card small {
+  overflow-wrap: anywhere;
+}
+
+.famous-record-admin-card p {
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+.famous-record-admin-card small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.famous-record-admin-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.famous-record-admin-actions .el-button {
+  margin-left: 0 !important;
+}
+
+@media (max-width: 1100px) {
+  .famous-record-layout,
+  .famous-record-stage,
+  .famous-record-manual-stage,
+  .famous-record-admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .famous-record-detail-head,
+  .famous-record-manual-head,
+  .famous-record-admin-card,
+  .famous-record-form-row,
+  .famous-record-form-row.compact {
+    grid-template-columns: 1fr;
+  }
+
+  .famous-record-stage {
+    gap: 14px;
+  }
+}

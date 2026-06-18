@@ -1,0 +1,52 @@
+@media (max-width: 860px) {
+  .nav-bar,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-menu-wrap {
+    width: 100%;
+  }
+
+  .user-chip {
+    justify-content: space-between;
+  }
+
+  .side {
+    position: static;
+  }
+
+  .match-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .board-shell {
+    width: min(100%, calc(100vh - 230px));
+  }
+}
+
+@media (max-width: 560px) {
+  .shell {
+    padding: 14px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .player-card,
+  .round-card {
+    min-height: 68px;
+    padding: 9px;
+  }
+
+  .move-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .board-shell {
+    min-width: 0;
+    padding: 13px;
+  }
+}

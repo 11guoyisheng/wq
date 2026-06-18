@@ -1,0 +1,335 @@
+.leaderboard-workspace {
+  display: block;
+}
+
+.leaderboard-main {
+  width: min(1000px, 100%);
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.leaderboard-hero {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 4px 0 34px;
+  text-align: center;
+}
+
+.leaderboard-hero h2 {
+  color: #1e1712;
+  font-family: "STKaiti", "KaiTi", "FangSong", serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.leaderboard-hero p {
+  color: #756c60;
+  font-size: 15px;
+}
+
+.leaderboard-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.leaderboard-tabs button {
+  min-width: 86px;
+  min-height: 38px;
+  border: 1px solid rgba(118, 93, 61, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.82);
+  color: #5f574d;
+  padding: 7px 18px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.leaderboard-tabs button.active {
+  border-color: rgba(166, 70, 50, 0.62);
+  background: #a64632;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(166, 70, 50, 0.16);
+}
+
+.leaderboard-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: end;
+  margin-bottom: 34px;
+}
+
+.podium-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-height: 238px;
+  border: 2px solid rgba(118, 93, 61, 0.12);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.94), rgba(248, 241, 230, 0.78)),
+    rgba(255, 252, 244, 0.9);
+  box-shadow: 0 12px 28px rgba(78, 58, 34, 0.1);
+  padding: 26px 18px;
+  text-align: center;
+}
+
+.podium-card.rank-1 {
+  min-height: 276px;
+  border-color: #d8aa36;
+  box-shadow: 0 18px 38px rgba(115, 82, 29, 0.18);
+  transform: translateY(-10px);
+}
+
+.podium-card.rank-1::before {
+  content: "冠";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d8aa36;
+  color: #fff;
+  font-family: "STKaiti", "KaiTi", "FangSong", serif;
+  font-size: 22px;
+  font-weight: 800;
+  transform: translateX(-50%);
+  box-shadow: 0 8px 18px rgba(115, 82, 29, 0.18);
+}
+
+.podium-card.rank-3 {
+  border-color: rgba(197, 127, 63, 0.36);
+}
+
+.podium-card.mine {
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.96), rgba(247, 224, 219, 0.42)),
+    rgba(255, 252, 244, 0.9);
+}
+
+.podium-avatar {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  overflow: visible;
+  display: grid;
+  place-items: center;
+  border: 4px solid rgba(118, 93, 61, 0.18);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.82), transparent 34%),
+    linear-gradient(135deg, #efe2c4, #c9ad7b);
+  color: #4b3724;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.podium-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.podium-avatar > span {
+  line-height: 1;
+}
+
+.podium-card.rank-1 .podium-avatar {
+  width: 108px;
+  height: 108px;
+  border-color: #d8aa36;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.9), transparent 34%),
+    linear-gradient(135deg, #fff1b8, #d8aa36);
+}
+
+.podium-avatar b {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #8d8171;
+  color: #fff;
+  font-size: 14px;
+}
+
+.podium-card.rank-1 .podium-avatar b {
+  width: 38px;
+  height: 38px;
+  background: #d8aa36;
+  font-size: 18px;
+}
+
+.podium-card.rank-3 .podium-avatar b {
+  background: #c57f3f;
+}
+
+.podium-card h3 {
+  overflow-wrap: anywhere;
+  color: #2a2219;
+  font-size: 18px;
+}
+
+.podium-card p {
+  color: #756c60;
+  font-size: 13px;
+}
+
+.podium-card > strong {
+  color: #a64632;
+  font-size: 20px;
+}
+
+.leaderboard-panel {
+  overflow: hidden;
+  border: 1px solid rgba(62, 48, 35, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 253, 248, 0.92);
+  box-shadow: 0 12px 28px rgba(78, 58, 34, 0.1);
+}
+
+.leaderboard-head,
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 96px minmax(180px, 1fr) 130px 120px minmax(180px, 260px);
+  gap: 12px;
+  align-items: center;
+  padding: 14px 20px;
+}
+
+.leaderboard-head {
+  border-bottom: 1px solid rgba(118, 93, 61, 0.12);
+  background: rgba(247, 244, 238, 0.8);
+  color: #756c60;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.leaderboard-row {
+  min-height: 74px;
+  border-bottom: 1px solid rgba(118, 93, 61, 0.08);
+  transition: background 0.18s ease;
+}
+
+.leaderboard-row:hover {
+  background: rgba(247, 244, 238, 0.64);
+}
+
+.leaderboard-row:last-child {
+  border-bottom: 0;
+}
+
+.leaderboard-row.mine {
+  background: rgba(166, 70, 50, 0.08);
+}
+
+.rank-badge {
+  width: fit-content;
+  min-width: 48px;
+  display: inline-flex;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(255, 252, 245, 0.9);
+  color: #8d8171;
+  font-weight: 900;
+}
+
+.leaderboard-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.leaderboard-avatar {
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(118, 93, 61, 0.1);
+  color: #a64632;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.leaderboard-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.leaderboard-avatar span {
+  line-height: 1;
+}
+
+.leaderboard-user strong {
+  overflow-wrap: anywhere;
+  color: #2a2219;
+}
+
+.leaderboard-user small,
+.leaderboard-progress span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.leaderboard-progress {
+  display: grid;
+  gap: 6px;
+}
+
+.leaderboard-score {
+  color: #a64632;
+  font-weight: 900;
+}
+
+@media (max-width: 860px) {
+  .leaderboard-head {
+    display: none;
+  }
+
+  .leaderboard-podium {
+    grid-template-columns: 1fr;
+  }
+
+  .podium-card,
+  .podium-card.rank-1 {
+    min-height: 0;
+    transform: none;
+  }
+
+  .leaderboard-row {
+    grid-template-columns: 64px 1fr;
+    align-items: start;
+  }
+
+  .leaderboard-row > span,
+  .leaderboard-progress {
+    grid-column: 2;
+  }
+
+  .leaderboard-score {
+    justify-self: start;
+  }
+}

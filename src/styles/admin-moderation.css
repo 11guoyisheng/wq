@@ -1,0 +1,54 @@
+.admin-moderation-workspace {
+  display: grid;
+  gap: 18px;
+}
+
+.moderation-toolbar,
+.moderation-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.moderation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.8fr);
+  gap: 18px;
+}
+
+.moderation-report,
+.audit-row {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(72, 58, 42, 0.12);
+}
+
+.moderation-report {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.moderation-report div:first-child,
+.audit-row {
+  min-width: 0;
+}
+
+.moderation-report span,
+.moderation-report small,
+.audit-row span,
+.audit-row small {
+  display: block;
+  color: #756b5f;
+}
+
+.moderation-actions {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 980px) {
+  .moderation-layout {
+    grid-template-columns: 1fr;
+  }
+}

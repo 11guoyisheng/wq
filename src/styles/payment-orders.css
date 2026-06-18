@@ -1,0 +1,183 @@
+.payment-orders-workspace {
+  display: grid;
+  gap: 18px;
+}
+
+.payment-order-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.payment-orders-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.payment-order-help {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(47, 105, 95, 0.22);
+  border-radius: 8px;
+  background: rgba(238, 248, 244, 0.78);
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.payment-order-help strong {
+  flex: 0 0 auto;
+  color: var(--ink);
+}
+
+.payment-orders-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.payment-orders-summary > div {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid rgba(118, 93, 61, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 250, 242, 0.72);
+}
+
+.payment-orders-summary span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.payment-orders-summary strong {
+  color: var(--ink);
+  font-size: 22px;
+}
+
+.payment-order-list {
+  display: grid;
+  gap: 12px;
+}
+
+.payment-order-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(118, 93, 61, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.payment-order-main,
+.payment-order-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.payment-order-main h3 {
+  margin: 4px 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.payment-order-main p,
+.payment-order-main span,
+.payment-order-actions span,
+.payment-order-row small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.payment-order-meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.payment-order-table {
+  display: grid;
+  border: 1px solid rgba(118, 93, 61, 0.16);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.payment-order-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.55fr) minmax(140px, 1fr) minmax(120px, 0.9fr) 90px 92px 90px 132px 150px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-top: 1px solid rgba(118, 93, 61, 0.12);
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+.payment-order-row:first-child {
+  border-top: 0;
+}
+
+.payment-order-row > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.payment-order-row strong,
+.payment-order-row small {
+  display: block;
+}
+
+.payment-order-user {
+  display: grid;
+  gap: 2px;
+}
+
+.payment-order-actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.payment-order-action-buttons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.payment-order-head {
+  color: var(--muted);
+  background: rgba(255, 250, 242, 0.88);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .payment-orders-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-order-main,
+  .payment-order-actions,
+  .payment-order-help {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .payment-order-row,
+  .payment-order-head {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-order-head {
+    display: none;
+  }
+}
